@@ -10,7 +10,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.8,
         tags: ["피로회복", "활력충전", "면역력"],
         affiliateUrl: "https://link.coupang.com/a/...",
-        targetCategory: "Liver & Energy",
+        targetCategory: "간 피로/활력",
+        priority: 1,
         reviewCount: 12503
     },
     {
@@ -22,7 +23,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.9,
         tags: ["혈행개선", "눈건강", "기억력"],
         affiliateUrl: "https://link.coupang.com/a/...",
-        targetCategory: "Blood Pressure",
+        targetCategory: "혈압/혈행 개선",
+        priority: 1,
         reviewCount: 8942
     },
     {
@@ -34,10 +36,10 @@ export const PRODUCTS: Product[] = [
         rating: 4.7,
         tags: ["눈침침", "노안관리", "황반건강"],
         affiliateUrl: "https://link.coupang.com/a/...",
-        targetCategory: "Eye Health",
+        targetCategory: "눈 건강/루테인",
+        priority: 1,
         reviewCount: 4120
     },
-    // Mock Data Expansion
     {
         id: "p4",
         name: "활력 비타민 B 콤플렉스",
@@ -47,7 +49,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.6,
         tags: ["활력", "에너지", "피로"],
         affiliateUrl: "#",
-        targetCategory: "Liver & Energy",
+        targetCategory: "간 피로/활력",
+        priority: 2,
         reviewCount: 3200
     },
     {
@@ -59,7 +62,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.9,
         tags: ["식물성", "혈행", "임산부추천"],
         affiliateUrl: "#",
-        targetCategory: "Blood Pressure",
+        targetCategory: "혈압/혈행 개선",
+        priority: 2,
         reviewCount: 5100
     },
     {
@@ -71,7 +75,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.8,
         tags: ["눈건강", "선명함", "피로"],
         affiliateUrl: "#",
-        targetCategory: "Eye Health",
+        targetCategory: "눈 건강/루테인",
+        priority: 2,
         reviewCount: 2800
     },
     {
@@ -83,7 +88,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.7,
         tags: ["간건강", "회식", "야근"],
         affiliateUrl: "#",
-        targetCategory: "Liver & Energy",
+        targetCategory: "간 피로/활력",
+        priority: 3,
         reviewCount: 6700
     },
     {
@@ -95,7 +101,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.8,
         tags: ["혈압", "항산화", "활력"],
         affiliateUrl: "#",
-        targetCategory: "Blood Pressure",
+        targetCategory: "혈압/혈행 개선",
+        priority: 3,
         reviewCount: 4500
     },
     {
@@ -107,7 +114,8 @@ export const PRODUCTS: Product[] = [
         rating: 4.5,
         tags: ["블루베리", "눈피로", "학생추천"],
         affiliateUrl: "#",
-        targetCategory: "Eye Health",
+        targetCategory: "눈 건강/루테인",
+        priority: 3,
         reviewCount: 1200
     },
     {
@@ -119,7 +127,139 @@ export const PRODUCTS: Product[] = [
         rating: 4.6,
         tags: ["마그네슘", "눈떨림", "숙면"],
         affiliateUrl: "#",
-        targetCategory: "Liver & Energy",
+        targetCategory: "간 피로/활력",
+        priority: 4,
         reviewCount: 8900
+    },
+    // 추가 카테고리 기본 제품
+    {
+        id: "p11",
+        name: "관절 건강 보스웰리아",
+        description: "관절 불편함 완화에 도움을 줄 수 있는 보스웰리아 & MSM 복합 성분.",
+        price: 32000,
+        image: "/images/multivitamin.png",
+        rating: 4.7,
+        tags: ["관절", "무릎", "허리"],
+        affiliateUrl: "#",
+        targetCategory: "관절/연골/뼈",
+        priority: 1,
+        reviewCount: 7300
+    },
+    {
+        id: "p12",
+        name: "프로바이오틱스 200억",
+        description: "장 건강 증진에 도움을 주는 유산균 200억 CFU, 프리바이오틱스 포함.",
+        price: 27000,
+        image: "/images/multivitamin.png",
+        rating: 4.8,
+        tags: ["장건강", "변비", "소화"],
+        affiliateUrl: "#",
+        targetCategory: "장 건강/유산균",
+        priority: 1,
+        reviewCount: 9200
+    },
+    {
+        id: "p13",
+        name: "수면 건강 테아닌 & GABA",
+        description: "편안한 수면을 도와주는 테아닌과 GABA 복합 성분.",
+        price: 24000,
+        image: "/images/multivitamin.png",
+        rating: 4.6,
+        tags: ["수면", "불면", "스트레스"],
+        affiliateUrl: "#",
+        targetCategory: "수면/스트레스",
+        priority: 1,
+        reviewCount: 5600
+    },
+    {
+        id: "p14",
+        name: "두뇌 건강 포스파티딜세린",
+        description: "기억력과 인지 기능 개선에 도움을 줄 수 있는 PS 성분.",
+        price: 38000,
+        image: "/images/multivitamin.png",
+        rating: 4.5,
+        tags: ["기억력", "집중력", "두뇌"],
+        affiliateUrl: "#",
+        targetCategory: "기억력/두뇌",
+        priority: 1,
+        reviewCount: 3400
+    },
+    {
+        id: "p15",
+        name: "면역 건강 아연 & 비타민C",
+        description: "면역 세포 기능 유지에 필요한 아연과 비타민C 고함량.",
+        price: 18000,
+        image: "/images/multivitamin.png",
+        rating: 4.7,
+        tags: ["면역", "감기", "호흡기"],
+        affiliateUrl: "#",
+        targetCategory: "면역/호흡기",
+        priority: 1,
+        reviewCount: 11200
+    },
+    {
+        id: "p16",
+        name: "피부 콜라겐 & 비타민C",
+        description: "피부 탄력과 보습에 도움을 줄 수 있는 저분자 콜라겐 & 비타민C.",
+        price: 34000,
+        image: "/images/multivitamin.png",
+        rating: 4.8,
+        tags: ["피부", "탄력", "주름"],
+        affiliateUrl: "#",
+        targetCategory: "피부 건조/염증",
+        priority: 1,
+        reviewCount: 8100
+    },
+    {
+        id: "p17",
+        name: "혈당 건강 여주 & 바나바",
+        description: "식후 혈당 관리에 도움을 줄 수 있는 여주 추출물과 바나바엽.",
+        price: 29000,
+        image: "/images/multivitamin.png",
+        rating: 4.5,
+        tags: ["혈당", "식후", "당뇨예방"],
+        affiliateUrl: "#",
+        targetCategory: "혈당/식후 관리",
+        priority: 1,
+        reviewCount: 4700
+    },
+    {
+        id: "p18",
+        name: "모발 건강 비오틴 10000",
+        description: "모발 케라틴 합성에 도움을 줄 수 있는 고함량 비오틴.",
+        price: 21000,
+        image: "/images/multivitamin.png",
+        rating: 4.6,
+        tags: ["탈모", "모발", "두피"],
+        affiliateUrl: "#",
+        targetCategory: "모발/두피",
+        priority: 1,
+        reviewCount: 6300
+    },
+    {
+        id: "p19",
+        name: "남성 건강 아연 & 쏘팔메토",
+        description: "남성 활력과 전립선 건강에 도움을 줄 수 있는 쏘팔메토 & 아연.",
+        price: 36000,
+        image: "/images/multivitamin.png",
+        rating: 4.7,
+        tags: ["남성활력", "전립선", "아연"],
+        affiliateUrl: "#",
+        targetCategory: "남성 활력",
+        priority: 1,
+        reviewCount: 5900
+    },
+    {
+        id: "p20",
+        name: "여성 건강 석류 & 감마리놀렌산",
+        description: "여성 호르몬 균형 및 갱년기 건강 관리에 도움을 줄 수 있는 석류 & GLA.",
+        price: 33000,
+        image: "/images/multivitamin.png",
+        rating: 4.6,
+        tags: ["갱년기", "여성건강", "호르몬"],
+        affiliateUrl: "#",
+        targetCategory: "여성 갱년기",
+        priority: 1,
+        reviewCount: 4100
     }
 ];

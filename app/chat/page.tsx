@@ -12,7 +12,7 @@ import { useAppStore } from "@/lib/store";
 import { BODY_PARTS_DATA } from "@/data/symptoms";
 import { ANALYSIS_DATABASE } from "@/data/analysis";
 import { UserProfile, LifestyleAnswer } from "@/types";
-import { normalizeCategory } from "@/lib/constants";
+import { normalizeCategory, FORCE_MAPPING } from "@/lib/constants";
 import { getRecommendation } from "@/lib/recommendation";
 import { generateCausalAnalysis } from "@/lib/lifestyle-analysis";
 import { LIFESTYLE_QUESTIONS } from "@/data/lifestyle";
@@ -96,52 +96,42 @@ export default function AnalysisPage() {
             return;
         }
 
-        const targetCategory = currentDetail.targetCategory;
+        // 2. 카테고리 결정: 누앙스 → FORCE_MAPPING → 상세 targetCategory 순으로 확인
+        let bestCategory: string = currentDetail.targetCategory || "간 피로/활력";
 
-        // 2. Calculate Best Category
-        // User Request: Direct 1:1 mapping between selected Nuance and Product Category (G1 in Sheet)
-        // If "지끈거림" is selected, look for products with targetCategory === "지끈거림"
-
-        let bestCategory = "";
-
-        if (selectedNuances && selectedNuances.length > 0) {
-            // Use the first selected nuance as the primary key
-            bestCategory = selectedNuances[0];
-        } else {
-            // Fallback to Step 4 category if no nuance selected (unlikely in current flow)
-            bestCategory = currentDetail && currentDetail.targetCategory ? currentDetail.targetCategory : "General";
+        // FORCE_MAPPING으로 선택된 누앙스 중 가장 강한 키워드 매칭 찾기
+        for (const nuance of selectedNuances) {
+            // 직접 키 매칭
+            if (FORCE_MAPPING[nuance]) {
+                bestCategory = FORCE_MAPPING[nuance];
+                break;
+            }
+            // 부분 키워드 매칭 (e.g. "침침함" → "침침" 키 찾기)
+            const forceKey = Object.keys(FORCE_MAPPING).find(k => nuance.includes(k));
+            if (forceKey) {
+                bestCategory = FORCE_MAPPING[forceKey];
+                break;
+            }
         }
 
-        console.log(`[Analysis] Final Category (Direct Match): '${bestCategory}'`);
+        // normalizeCategory로 최종 한국어 카테고리 확정
+        const normalizedCategory = normalizeCategory(bestCategory) || bestCategory;
+        console.log(`[Analysis] 증상: [${selectedNuances.join(', ')}] → 카테고리: '${normalizedCategory}'`);
 
-        // 3. Filter products by matching category
-        console.log("[Debug] Filtering products...");
+        // 3. 해당 카테고리 제품 필터링 (3~4개)
         const matchingProducts = products.filter(p => {
             if (!p.targetCategory) return false;
-
-            // Priority: Direct String Match (Robust)
-            // We trim and normalize both sides to ensure matching works even with accidental spaces
-            const productCat = p.targetCategory.trim().toLowerCase();
-            const searchCat = bestCategory.trim().toLowerCase();
-
-            if (productCat === searchCat) return true;
-
-            // Fallback: Check if the product's category matches the Step 4 category (Legacy support)
-            // This is useful if the sheet hasn't been fully updated yet
-            const normalizedProdCat = normalizeCategory(p.targetCategory);
-            const normalizedBestCat = normalizeCategory(bestCategory);
-            if (normalizedProdCat && normalizedProdCat === normalizedBestCat) return true;
-
-            return false;
+            const prodCat = normalizeCategory(p.targetCategory) || p.targetCategory.trim();
+            return prodCat === normalizedCategory;
         });
-        console.log(`[Debug] Products matched: ${matchingProducts.length} (Search: '${bestCategory}')`);
+        console.log(`[Debug] 매칭된 제품: ${matchingProducts.length}개 (카테고리: '${normalizedCategory}')`);
 
-        // 4. Fallback: If no products match, use any available product
-        const finalRecommendedProducts = matchingProducts.length > 0
-            ? matchingProducts
-                .sort((a, b) => (a.priority || 999) - (b.priority || 999))
-                .slice(0, 50)  // User request: Show all matching products (Limit 50)
-            : products.slice(0, 20);
+        // 4. priority → rating 순 정렬 후 최대 4개 노출 / 없으면 전체 인기 제품 4개
+        const finalRecommendedProducts = (
+            matchingProducts.length > 0 ? matchingProducts : products
+        )
+            .sort((a, b) => (a.priority || 999) - (b.priority || 999) || (b.rating || 0) - (a.rating || 0))
+            .slice(0, 4);
 
         console.log("[Debug] Final products selected");
 
